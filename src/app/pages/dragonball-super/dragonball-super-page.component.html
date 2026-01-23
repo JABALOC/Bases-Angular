@@ -4,7 +4,9 @@
 <section class="row">
   <div class="col-12 col-sm-6">
 
-    <dragonball-character-input />
+    <dragonball-character-input
+      (newCharacter)="dragonballService.addCharacter($event)";
+    />
 
   </div>
 
@@ -14,7 +16,7 @@
 
     <dragonball-character-list
       ListName="Listado de personajes"
-    [characters]="characters()" />
+    [characters]="dragonballService.characters()" />
 
 
   </div>

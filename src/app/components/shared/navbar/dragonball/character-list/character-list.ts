@@ -10,4 +10,6 @@ export class CharacterList {
 
   characters = input.required<Character[]>()
   ListName = input.required<String>()
+
+  
 }

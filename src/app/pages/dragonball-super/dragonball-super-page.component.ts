@@ -1,12 +1,7 @@
-import { Component, signal } from '@angular/core'
+import { Component, inject, signal } from '@angular/core'
 import { CharacterList } from "../../components/shared/navbar/dragonball/character-list/character-list";
 import { CharacterInput } from "../../components/shared/navbar/dragonball/character-list/character-input/character-input/character-input";
-
-export interface Character {
-  id: number;
-  name: string;
-  power: number;
-}
+import { DragonBallService } from '../../services/dragonball.service';
 
 
 @Component ({
@@ -15,14 +10,10 @@ export interface Character {
   imports: [CharacterList, CharacterInput],
 })
 
+
 export class DragonballSuperPageComponent {
+  
 
-
-  characters = signal<Character[]>([
-    {id: 1, name: 'Goku', power: 9001},
-    {id: 2, name: 'Vegeta', power: 8700},
-
-  ]);
-
+  public dragonballService = inject(DragonBallService);
 
 }
